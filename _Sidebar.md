@@ -11,3 +11,7 @@
     * [Json objects](How-to-use#json-objects)
     * [Examples](How-to-use#examples)
  * [API docs](API)
+ * [Design and implementation](Design-and-implementation)
+    * [Circumventing class member template partial specialization](Design-and-implementation#circumventing-class-member-template-partial-specialization)
+    * [Class diagram](Design-and-implementation#class-diagram)
+    * [Are shared pointers evil?](Design-and-implementation#are-shared-pointers-evil)
