@@ -6,6 +6,7 @@ The objective above would easiest be met using partial template specialization. 
 
 ## Class diagram
 
+![JXXON class diagram](https://github.com/jxx-project/JXXON/blob/master/docs/class-diagram.png)
 
 ## Are shared pointers evil?
 
