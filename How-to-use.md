@@ -44,7 +44,7 @@ JXXON containers can be used as member types of objects, or directly as top leve
 ### Examples
 
 ```
-#include "JXXON/Serializable.hpp"
+#include "JXXON/Serializable.h"
 #include <string>
 
 struct SampleObject : public JXXON::Serializable {
