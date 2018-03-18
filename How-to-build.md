@@ -38,7 +38,7 @@ Poco_DIR=/path-to-poco ./configure --jxxon-impl=poco
 
 ### Windows
 
-The procedure *should* be almost as easy as on Linux. However, I couldn't get the CMake find_package modules FindPoco pr JsonCpp (bundled with JXXON) and FindBoost (bundled with CMake 3.10) to actually resolve include directories and libraries on Windows. It seems to be pretty hard for them to keep up with the pile of pre-, post, and infixes representing compiler, platform and build types on Windows in path and file names.
+The procedure *should* be almost as easy as on Linux. However, I couldn't get the CMake find_package modules FindPoco and JsonCpp (bundled with JXXON) and FindBoost (bundled with CMake 3.10) to actually resolve include directories and libraries on Windows. It seems to be pretty hard for them to keep up with the pile of pre-, post, and infixes representing compiler, platform and build types on Windows in path and file names.
 
 JXXON CMakeLists.txt therefore currently resorts to check whether the user provided missing variables, which would normally be returned by modules, to bybass discovery.
 
