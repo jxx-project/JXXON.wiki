@@ -46,7 +46,7 @@ Example:
 
  * Windows 7 64 bit
  * Visual Studio 2013
- * **either ** JsonCpp unpacked at `C:\jsoncpp-1.8.4` and solution `C:\jsoncpp-1.8.4\makefiles\msvc2010\jsoncpp.sln` built for platform 'x64', 'C/C++' -> 'Code Generation' -> 'Runtime Library' /MD and /MDd
+ * **either** JsonCpp unpacked at `C:\jsoncpp-1.8.4` and solution `C:\jsoncpp-1.8.4\makefiles\msvc2010\jsoncpp.sln` built for platform 'x64', 'C/C++' -> 'Code Generation' -> 'Runtime Library' /MD and /MDd
  * **or** Poco built at `C:\poco-1.9.0-all`
  * Boost installed at `C:\local\boost_1_66_0`
 
