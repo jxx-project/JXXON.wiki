@@ -2,7 +2,7 @@ Serialize C++ object hierarchies into JSON documents and vice versa almost as co
 
 ## What JXXON does
 
-Object mapping with a minimum amount of clutter, allowing serializable classes to still look like C++ classes.
+Object mapping, minimizing the amount of code clutter, allowing serializable classes to still look like C++ classes.
 
 In conjunction with [JXXRS](https://github.com/jxx-project/JXXRS) it helps building JSON REST clients with C++ almost as easily as with JAX-RS and Jackson.
 
@@ -12,9 +12,9 @@ In conjunction with [JXXRS](https://github.com/jxx-project/JXXRS) it helps build
 
 Instead it makes use of them by linking to JsonCpp or Poco.
 
-### Deliver cloned datatypes
+### Deliver homebrewed datatypes
 
-The JXXON container classes may look so at first glance, but they are ordinary extensions of their STL base containers. They can be used interchangeably as objects (not adding any data), pointer or reference targets. All they add are an additional constructor and a function to make them serializable.
+JXXON container types are subclasses of [Polymorphic decorators](https://github.com/jxx-project/Polymorphic). These in turn compose C++ standard containers, for the sole purpose of making them safe to derive from. In the end JXXON container types are like C++ standard containers, enhanced by serializability.
 
 ## License
 
