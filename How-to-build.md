@@ -9,7 +9,7 @@ JXXON code is focussing on object mapping. Processing of JSON documents is deleg
 
 Building the JXXON library requires **CMake** >= 3.0.0 and the **Boost unit_test_framework**.
 
-Building a static library is as of now tested with g++ on Linux x86_64 and Visual Studion 2013 on Windows 7. In the long run it's *supposed* to be portable to any standard conformant C++11 environment also supported by Poco.
+Building a static library is as of now tested with g++ on Linux x86_64 and Visual Studio 2013 on Windows 7. In the long run it's *supposed* to be portable to any standard conformant C++11 environment also supported by Poco.
 
 ### Linux
 
