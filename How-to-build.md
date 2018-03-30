@@ -7,7 +7,7 @@ JXXON code is focussing on object mapping. Processing of JSON documents is deleg
 
 ## Configure and build
 
-Building the JXXON library requires **CMake** >= 3.0.0 and the **Boost unit_test_framework**.
+Building the JXXON library requires **CMake** >= 3.0.0.
 
 Building a static library is as of now tested with g++ on Linux x86_64 and Visual Studio 2013 on Windows 7. In the long run it's *supposed* to be portable to any standard conformant C++11 environment also supported by Poco.
 
@@ -62,9 +62,7 @@ cd buid
 ```
 set JSONCPP_INCLUDE_DIRS=C:/jsoncpp-1.8.4/include
 set JSONCPP_LIBRARY=optimized;C:/jsoncpp-1.8.4/makefiles/msvc2010/x64/Release/lib_json.lib
-set Boost_INCLUDE_DIRS=C:/local/boost_1_66_0
-set Boost_UNIT_TEST_FRAMEWORK_LIBRARY=optimized;C:/local/boost_1_66_0/lib64-msvc-12.0/boost_unit_test_framework-vc120-mt-x64-1_66.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY% -DBoost_INCLUDE_DIRS=%Boost_INCLUDE_DIRS% -DBoost_UNIT_TEST_FRAMEWORK_LIBRARY=%Boost_UNIT_TEST_FRAMEWORK_LIBRARY%
+cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY%
 ```
 
 #### Configure for a debug build using JsonCpp (adapt to your environment):
@@ -72,9 +70,7 @@ cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE
 ```
 set JSONCPP_INCLUDE_DIRS=C:/jsoncpp-1.8.4/include
 set JSONCPP_LIBRARY=debug;C:/jsoncpp-1.8.4/makefiles/msvc2010/x64/Debug/lib_json.lib
-set Boost_INCLUDE_DIRS=C:/local/boost_1_66_0
-set Boost_UNIT_TEST_FRAMEWORK_LIBRARY=debug;C:/local/boost_1_66_0/lib64-msvc-12.0/boost_unit_test_framework-vc120-mt-gd-x64-1_66.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY% -DBoost_INCLUDE_DIRS=%Boost_INCLUDE_DIRS% -DBoost_UNIT_TEST_FRAMEWORK_LIBRARY=%Boost_UNIT_TEST_FRAMEWORK_LIBRARY%
+cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY%
 ```
 
 #### Configure for a release build using Poco (adapt to your environment):
@@ -82,9 +78,7 @@ cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE
 ```
 set Poco_INCLUDE_DIRS=C:/poco-1.9.0-all/JSON/include;C:/poco-1.9.0-all/Util/include;C:/poco-1.9.0-all/Foundation/include
 set Poco_LIBRARIES=optimized;C:/poco-1.9.0-all/lib64/PocoJSON.lib;optimized;C:/poco-1.9.0-all/lib64/PocoUtil.lib;optimized;C:/poco-1.9.0-all/lib64/PocoFoundation.lib
-set Boost_INCLUDE_DIRS=C:/local/boost_1_66_0
-set Boost_UNIT_TEST_FRAMEWORK_LIBRARY=optimized;C:/local/boost_1_66_0/lib64-msvc-12.0/boost_unit_test_framework-vc120-mt-x64-1_66.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES% -DBoost_INCLUDE_DIRS=%Boost_INCLUDE_DIRS% -DBoost_UNIT_TEST_FRAMEWORK_LIBRARY=%Boost_UNIT_TEST_FRAMEWORK_LIBRARY%
+cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES%
 ```
 
 #### Configure for a debug build using Poco (adapt to your environment):
@@ -92,9 +86,7 @@ cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=
 ```
 set Poco_INCLUDE_DIRS=C:/poco-1.9.0-all/JSON/include;C:/poco-1.9.0-all/Util/include;C:/poco-1.9.0-all/Foundation/include
 set Poco_LIBRARIES=debug;C:/poco-1.9.0-all/lib64/PocoJSONd.lib;debug;C:/poco-1.9.0-all/lib64/PocoUtild.lib;debug;C:/poco-1.9.0-all/lib64/PocoFoundationd.lib
-set Boost_INCLUDE_DIRS=C:/local/boost_1_66_0
-set Boost_UNIT_TEST_FRAMEWORK_LIBRARY=debug;C:/local/boost_1_66_0/lib64-msvc-12.0/boost_unit_test_framework-vc120-mt-gd-x64-1_66.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES% -DBoost_INCLUDE_DIRS=%Boost_INCLUDE_DIRS% -DBoost_UNIT_TEST_FRAMEWORK_LIBRARY=%Boost_UNIT_TEST_FRAMEWORK_LIBRARY%
+cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES%
 ```
 
 #### Build
