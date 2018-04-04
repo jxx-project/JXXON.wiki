@@ -12,7 +12,7 @@
     * [Arrays and maps](How-to-use#arrays-and-maps)
     * [Json objects](How-to-use#json-objects)
     * [Examples](How-to-use#examples)
- * [API docs](API)
+ * [API docs](https://jxx-project.github.io/JXXON/html/index.html)
  * [Design and implementation](Design-and-implementation)
     * [Circumventing class member template partial specialization](Design-and-implementation#circumventing-class-member-template-partial-specialization)
     * [Class diagram](Design-and-implementation#class-diagram)
