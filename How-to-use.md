@@ -3,7 +3,7 @@ All classes to be used with JXXON must
  * publically inherit from JXXON::Serializable and implement its virtual member `toJson()` and
  * provide a constructor accepting a `const JXXON::Json&` argument and
  * provide a default constructor (can be omitted when class is only referred via std::shared_ptr in other serializable classes) and
- * declare all members to be (de)serialized either directly, or as `std::shared_ptr<T>`.
+ * declare all members of type `T` to be (de)serialized either directly as `T`, or as `std::shared_ptr<T>`.
 
 ### Supported basic data types
 
