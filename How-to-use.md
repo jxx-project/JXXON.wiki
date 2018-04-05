@@ -68,11 +68,13 @@ struct SampleObject : public JXXON::Serializable {
 	SampleObject(const JXXON::Json &json) :
 		stringProp(json.get<std::string>("string_prop_name")),
 		unsignedIntProp(json.get<unsigned int>("unsigned_int_prop_name")),
-		boolProp(json.get<bool>("bool_prop_name")) {
+		boolProp(json.get<bool>("bool_prop_name"))
+	{
 	}
 
 	// Serializing virtual function
-	virtual JXXON::Json toJson() const override {
+	virtual JXXON::Json toJson() const override
+	{
 		JXXON::Json json;
 		json.set("string_prop_name", stringProp);
 		json.set("unsigned_int_prop_name", unsignedIntProp);
@@ -80,7 +82,7 @@ struct SampleObject : public JXXON::Serializable {
 		return json;
 	}
 
-	// Corresponding members all nullable
+	// Corresponding members all non-nullable
 	std::string stringProp;
 	unsigned int unsignedIntProp;
 	bool boolProp;
@@ -96,16 +98,19 @@ Objects may of course be nested:
 struct Outer : public JXXON::Serializable {
 
 	Outer(const JXXON::Json &json) :
-		innerObject(json.get<SampleObject>("inner_object_prop_name")) {
+		innerObject(json.get<std::shared_ptr<SampleObject>>("inner_object_prop_name"))
+	{
 	}
 
-	virtual JXXON::Json toJson() const override {
+	virtual JXXON::Json toJson() const override
+	{
 		JXXON::Json json;
 		json.set("inner_object_prop_name", innerObject);
 		return json;
 	}
 
-	SampleObject innerObject;
+	// Nullable field for inner object
+	std::shared_ptr<SampleObject> innerObject;
 
 };
 ```
