@@ -9,6 +9,7 @@
  * [How to use](How-to-use)
     * [Supported basic data types](How-to-use#supported-basic-data-types)
     * [Arrays and maps](How-to-use#arrays-and-maps)
+    * [JSON null values](How-to-use#json-null-values)
     * [Json objects](How-to-use#json-objects)
     * [Examples](How-to-use#examples)
  * [API docs](https://jxx-project.github.io/JXXON/html/index.html)
