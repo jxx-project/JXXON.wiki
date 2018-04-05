@@ -10,7 +10,7 @@ The objective above would easiest be met using partial template specialization. 
 
 ## Are shared pointers evil?
 
-Absolutely! [*Mistake # 1 : Using a shared pointer where an unique pointer suffices !!!*](http://www.acodersjourney.com/2016/05/top-10-dumb-mistakes-avoid-c-11-smart-pointers/) is one of the most to-the-point statements I've ever read about this topic. I do share the author's view, that in (at least) 90% of the cases pointer targets are not actually shared. Most likely `JXXON::Json` serialized classes are no exception to that rule. So should JXXON be nice and use unique_ptr to represent nullable properties?
+Absolutely! [*Mistake # 1 : Using a shared pointer where an unique pointer suffices !!!*](http://www.acodersjourney.com/2016/05/top-10-dumb-mistakes-avoid-c-11-smart-pointers/) is one of the most to-the-point statements I've ever read about this topic. I do share the author's view, that in (at least) 90% of the cases pointer targets are not actually shared. Most likely `JXXON::Json` serialized classes are no exception to that rule. Should JXXON be nice and use unique_ptr to represent nullable properties?
 
 The author concludes: "*Recommendation – By default, you should use a unique_ptr. If a requirement comes up later to share the resource ownership, you can always change it to a shared_ptr.*"
 
