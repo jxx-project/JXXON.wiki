@@ -1,5 +1,4 @@
  * [Home](Home)
-    * [Overview](Home#overview)
     * [License](Home#licence)
     * [Why is it named "JXXON"?](Home#why-is-it-named-jxxon)
  * [How to build](How-to-build)
