@@ -31,7 +31,24 @@ JXXON container          | Delegate class
 
 JXXON containers can be used as member types of objects, or directly as top level serializable data types. Type `T` can be any from [supported basic data types](#supported-basic-data-types), as well as serializable types like objects or other JXXON containers.
 
-### `Json` objects
+### JSON null values
+
+For exact mapping of JSON documents including null values, a representation of nullable fields in the domain of C++ objects is required. JXXON utilizes `std::shared_ptr` for this purpose. They can *optionally* be applied in combination with all supported basic or serializable data types, including as elements of containers.
+
+When deserialization encounters a null value for any type `T`, it's mapped to
+
+ * the null pointer, if the corresponding field or element type is `std::shared_ptr<T>`,
+ * the default constructed value `T()`, if the corresponding field or element type is `T`.
+
+Examples for the latter, i.e. default constructed non-nullable substitutes:
+
+ * `{"stringValue":null}` becomes `{"stringValue":""}`
+ * `{"boolVector":null}` becomes `{"boolVector":[]}`
+ * `[1,null,3]` becomes `[1,0,3]`
+
+It depends on your application, whether these substitutions are acceptable and make sense in your domain. If they don't, use shared pointers.
+
+### `Json` mapper object operations
 
  * Read from `std::istream`, using operator `>>`.
  * Write to `std::ostream`, using operator `<<`.
