@@ -40,6 +40,7 @@ I have built and installed prerequisites successfully using
 
  * Windows 7 64 bit
  * Visual Studio 12 2013
+ * [Visual C++ Compiler November 2013 CTP](https://www.microsoft.com/en-us/download/details.aspx?id=41151) toolset
  * [Cmake 3.10.2](https://cmake.org/download/) installed by the *Windows win64-x64 Installer*.
 
 More recent releases will most likely also be fine.
