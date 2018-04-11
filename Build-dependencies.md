@@ -6,7 +6,7 @@
 
 If your distribution offers Poco packages including CMake support (as current Debian and Ubuntu do starting with poco-1.8.0), you can use `libpoco-dev` as it is.
 
-Otherwise unpack a current Poco source archive, for example [poco-1.9.0-all.tar.gz](https://pocoproject.org/download/index.html) in a location of your choice. Inside the source tree run
+Otherwise unpack a current Poco source archive, for example [poco-1.9.0-all.tar.gz](https://pocoproject.org/download/index.html), in a location of your choice. Inside the source tree run
 
 ```
 mkdir cmake_build
@@ -61,6 +61,6 @@ Cmake messages should report a C++11 compiler to be available, having found Open
 
 and finally, that it's ready to build at least `XML`, `JSON`, `Util`, `Net`, `NetSSL_OpenSSL`. Open the `Poco.sln` solution file in the current working directory with Visual Studio.
 
-First select configuration 'Debug' for platform 'x64'. Build solution 'Poco'. After successful completion build the project 'INSTALL', creating and populating `C:\Poco-Win64`.
+First, select configuration 'Debug' for platform 'x64'. Build solution 'Poco'. After successful completion build the project 'INSTALL', creating and populating `C:\Poco-Win64`.
 
-Next select configuration 'Release' for platform 'x64'. Build solution 'Poco'. After successful completion build the project 'INSTALL', adding release libraries and `*Targets-release.cmake` files to `C:\Poco-Win64`.
+Next, select configuration 'Release' for platform 'x64'. Build solution 'Poco'. After successful completion build the project 'INSTALL', adding release libraries and `*Targets-release.cmake` files to `C:\Poco-Win64`.
