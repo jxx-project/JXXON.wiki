@@ -14,11 +14,7 @@ cd  cmake_build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 ```
 
-Cmake messages should report a C++11 compiler to be available, having found OpenSSL, e.g.
-
-```
--- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libssl.so;/usr/lib/x86_64-linux-gnu/libcrypto.so (found version "1.0.2g")
-```
+CMake messages should report a C++11 compiler to be available, having found OpenSSL, e.g. `Found OpenSSL: /usr/lib/x86_64-linux-gnu/libssl.so;/usr/lib/x86_64-linux-gnu/libcrypto.so (found version "1.0.2g")`.
 
 and finally, that it's ready to build at least `XML`, `JSON`, `Util`, `Net`, `NetSSL_OpenSSL`. Running
 
@@ -60,11 +56,7 @@ cd  cmake_build
 cmake .. -DCMAKE_INSTALL_PREFIX=C:/Poco-Win64 -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
 ```
 
-Cmake messages should report a C++11 compiler to be available, having found OpenSSL, e.g.
-
-```
--- Found OpenSSL: optimized;C:/OpenSSL-Win64/lib/VC/libcrypto64MD.lib;debug;C:/OpenSSL-Win64/lib/VC/libcrypto64MDd.lib (found version "1.1.0h")
-```
+Cmake messages should report a C++11 compiler to be available, having found OpenSSL, e.g. `Found OpenSSL: optimized;C:/OpenSSL-Win64/lib/VC/libcrypto64MD.lib;debug;C:/OpenSSL-Win64/lib/VC/libcrypto64MDd.lib (found version "1.1.0h")`.
 
 and finally, that it's ready to build at least `XML`, `JSON`, `Util`, `Net`, `NetSSL_OpenSSL`. Open the `Poco.sln` solution file in the current working directory with Visual Studio.
 
