@@ -46,20 +46,24 @@ I have built and installed prerequisites successfully using
  * Visual Studio 12 2013
  * [Visual C++ Compiler November 2013 CTP](https://www.microsoft.com/en-us/download/details.aspx?id=41151) toolset
  * [CMake 3.10.2](https://cmake.org/download/) installed by the **Windows win64-x64 Installer**
- * [pkg-config-lite 0.28](https://sourceforge.net/projects/pkgconfiglite) installed using [`choco install pkgconfiglite`](https://chocolatey.org/packages/pkgconfiglite)
+ * [pkg-config-lite 0.28](https://sourceforge.net/projects/pkgconfiglite) installed using [`choco install pkgconfiglite`](https://chocolatey.org/packages/pkgconfiglite) (only required if you want to use JsonCpp)
+ * Pre-built OpenSSL package from Shining Light Productions [Win64 OpenSSL v1.1.0h](https://slproweb.com/products/Win32OpenSSL.html), installed in the default loaction `C:\OpenSSL-Win64`
 
 More recent releases will most likely also do.
 
-#### Poco
+#### Environment variables
 
-As JXXRS depends on the Poco NetSSL component, you need an OpenSSL installation detectable by CMake. I have used a pre-built package from Shining Light Productions [Win64 OpenSSL v1.1.0h](https://slproweb.com/products/Win32OpenSSL.html), installed in the default loaction `C:\OpenSSL-Win64`.
+ * `CMAKE_PREFIX_PATH=C:/local`
+ * `PKG_CONFIG_PATH=C:/local/lib/pkgconfig`
+
+#### Poco
 
 Unpack a current Poco source archive, for example [poco-1.9.0-all.zip](https://pocoproject.org/download/index.html) in a location of your choice. Inside the source tree run
 
 ```
 mkdir cmake_build
 cd  cmake_build
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/Poco-Win64 -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -DPOCO_STATIC=ON -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
 ```
 
 CMake messages should report a C++11 compiler to be available, having found OpenSSL, e.g. `Found OpenSSL: optimized;C:/OpenSSL-Win64/lib/VC/libcrypto64MD.lib;debug;C:/OpenSSL-Win64/lib/VC/libcrypto64MDd.lib (found version "1.1.0h")`.
@@ -79,7 +83,7 @@ Installing JsonCpp itself on Windows is still easiest accomplished with CMake, h
 ```
 mkdir cmake_build
 cd  cmake_build
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/JsonCpp-Win64 -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
 ```
 
-Open the resulting `jsoncpp.sln` solution file in the current working directory with Visual Studio. As neither JsonCpp nor pkg-config provide any means to distinguish release from debug builds, you need to make your choice here, which type of build you want to support downstream with JXXON, JXXRS, etc. Building the solution in Debug configuration resulted in a couple of crash popups for `jsontestrunner_exe.exe` for me, while Release configuration passed fine. Nevertheless, either one can then be installed to `C:\JsonCpp-Win64` by building the `INSTALL` project. 
+Open the resulting `jsoncpp.sln` solution file in the current working directory with Visual Studio. As neither JsonCpp nor pkg-config provide any means to distinguish release from debug builds, you need to make your choice here, which type of build you want to support downstream with JXXON, JXXRS, etc. Building the solution in Debug configuration resulted in a couple of crash popups for `jsontestrunner_exe.exe` for me, while Release configuration passed fine. Nevertheless, either one can then be installed to `C:\local` by building the `INSTALL` project. 
