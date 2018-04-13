@@ -5,6 +5,8 @@ JXXON code is focussing on object mapping. Processing of JSON documents is deleg
  * **either** Poco >= 1.6.0
  * **or** JsonCpp >= 1.7.4
 
+See also [Build dependencies](Build-dependencies.md).
+
 ## Configure and build
 
 Building the JXXON library requires **CMake** >= 3.0.0.
@@ -16,79 +18,44 @@ Building a static library is as of now tested with g++ on Linux x86_64 and Visua
 Inside the project root directory run
 
 ```
-make clean
-./configure --jxxon-impl=jsoncpp
-make
-make install
-```
-
-to build the JXXON JsonCpp implementation, or
-
-```
+make distclean
 ./configure --jxxon-impl=poco
 make
-make install
+sudo make install
 ```
 
-to build the JXXON Poco implementation. Use the environment variable `Poco_DIR`, if you want to use a Poco installation in a non-default location, e.g.
+to build the JXXON Poco implementation, or
 
 ```
-Poco_DIR=/path-to-poco ./configure --jxxon-impl=poco
+make distclean
+./configure --jxxon-impl=jsoncpp
+make
+sudo make install
 ```
+
+to build the JXXON JsonCpp implementation.
 
 ### Windows
-
-The procedure *should* be almost as easy as on Linux. However, I couldn't get the CMake find_package modules FindPoco and JsonCpp (bundled with JXXON) to actually resolve include directories and libraries on Windows. It seems to be pretty hard for them to keep up with the pile of pre-, post, and infixes representing compiler, platform and build types on Windows in path and file names.
-
-JXXON CMakeLists.txt therefore currently resorts to check whether the user provided missing variables, which would normally be returned by modules, to bybass discovery.
-
-Example:
-
- * Windows 7 64 bit
- * Visual Studio 2013
- * **either** JsonCpp unpacked at `C:\jsoncpp-1.8.4` and solution `C:\jsoncpp-1.8.4\makefiles\msvc2010\jsoncpp.sln` built for platform 'x64', 'C/C++' -> 'Code Generation' -> 'Runtime Library' /MD and /MDd
- * **or** Poco built at `C:\poco-1.9.0-all`
- * Boost installed at `C:\local\boost_1_66_0`
 
 Inside the project root directory create a build subdirectory:
 
 ```
 mkdir build
-cd buid
+cd build
 ```
 
-#### Configure for a release build using JsonCpp (adapt to your environment):
+Run
 
 ```
-set JSONCPP_INCLUDE_DIRS=C:/jsoncpp-1.8.4/include
-set JSONCPP_LIBRARY=optimized;C:/jsoncpp-1.8.4/makefiles/msvc2010/x64/Release/lib_json.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY%
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013 -DJXXON_IMPL=poco
 ```
 
-#### Configure for a debug build using JsonCpp (adapt to your environment):
+to build the JXXON Poco implementation, or
 
 ```
-set JSONCPP_INCLUDE_DIRS=C:/jsoncpp-1.8.4/include
-set JSONCPP_LIBRARY=debug;C:/jsoncpp-1.8.4/makefiles/msvc2010/x64/Debug/lib_json.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=jsoncpp -DJSONCPP_INCLUDE_DIRS=%JSONCPP_INCLUDE_DIRS% -DJSONCPP_LIBRARY=%JSONCPP_LIBRARY%
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013 -DJXXON_IMPL=jsoncpp
 ```
 
-#### Configure for a release build using Poco (adapt to your environment):
+to build the JXXON JsonCpp implementation.
 
-```
-set Poco_INCLUDE_DIRS=C:/poco-1.9.0-all/JSON/include;C:/poco-1.9.0-all/Util/include;C:/poco-1.9.0-all/Foundation/include
-set Poco_LIBRARIES=optimized;C:/poco-1.9.0-all/lib64/PocoJSON.lib;optimized;C:/poco-1.9.0-all/lib64/PocoUtil.lib;optimized;C:/poco-1.9.0-all/lib64/PocoFoundation.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES%
-```
-
-#### Configure for a debug build using Poco (adapt to your environment):
-
-```
-set Poco_INCLUDE_DIRS=C:/poco-1.9.0-all/JSON/include;C:/poco-1.9.0-all/Util/include;C:/poco-1.9.0-all/Foundation/include
-set Poco_LIBRARIES=debug;C:/poco-1.9.0-all/lib64/PocoJSONd.lib;debug;C:/poco-1.9.0-all/lib64/PocoUtild.lib;debug;C:/poco-1.9.0-all/lib64/PocoFoundationd.lib
-cmake -G "Visual Studio 12 2013 Win64" .. -DJXXON_IMPL=poco -DPoco_INCLUDE_DIRS=%Poco_INCLUDE_DIRS% -DPoco_LIBRARIES=%Poco_LIBRARIES%
-```
-
-#### Build
-
-Resulting `JXXON.sln` file can then be opened to launch the build.
+Open the resulting `JXXON.sln` solution file with Visual Studio and build in Debug or Release configuration. The 'check' project runs tests. Building the 'INSTALL' project installs headers, libraries, and CMake import files to `C:\local`.
