@@ -11,7 +11,7 @@ See also [Build dependencies](Build-dependencies.md).
 
 Building the JXXON library requires **CMake** >= 3.0.0.
 
-Building a static library is as of now tested with g++ on Linux x86_64 and Visual Studio 2013 on Windows 7. In the long run it's *supposed* to be portable to any standard conformant C++11 environment also supported by Poco.
+Building a static library is as of now tested with g++ on Linux x86_64 and Visual Studio 2015 on Windows 7. In the long run it's *supposed* to be portable to any standard conformant C++11 environment also supported by Poco.
 
 ### Linux
 
@@ -47,13 +47,13 @@ cd build
 Run
 
 ```
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013 -DJXXON_IMPL=poco
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 14 2015 Win64" -DJXXON_IMPL=poco
 ```
 
 to build the JXXON Poco implementation, or
 
 ```
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013 -DJXXON_IMPL=jsoncpp
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 14 2015 Win64" -DJXXON_IMPL=jsoncpp
 ```
 
 to build the JXXON JsonCpp implementation.

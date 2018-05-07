@@ -43,8 +43,7 @@ If you have a sufficiently recent version of JsonCpp libraries installed, you ca
 I have built and installed prerequisites successfully using
 
  * Windows 7 64 bit
- * Visual Studio 12 2013
- * [Visual C++ Compiler November 2013 CTP](https://www.microsoft.com/en-us/download/details.aspx?id=41151) toolset
+ * Visual Studio 14 2015
  * [CMake 3.10.2](https://cmake.org/download/) installed by the **Windows win64-x64 Installer**
  * [pkg-config-lite 0.28](https://sourceforge.net/projects/pkgconfiglite) installed using [`choco install pkgconfiglite`](https://chocolatey.org/packages/pkgconfiglite) (only required if you want to use JsonCpp)
  * Pre-built OpenSSL package from Shining Light Productions [Win64 OpenSSL v1.1.0h](https://slproweb.com/products/Win32OpenSSL.html), installed in the default loaction `C:\OpenSSL-Win64`
@@ -63,7 +62,7 @@ Unpack a current Poco source archive, for example [poco-1.9.0-all.zip](https://p
 ```
 mkdir cmake_build
 cd  cmake_build
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -DPOCO_STATIC=ON -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -DPOCO_STATIC=ON -G "Visual Studio 14 2015 Win64"
 ```
 
 CMake messages should report a C++11 compiler to be available, having found OpenSSL, e.g. `Found OpenSSL: optimized;C:/OpenSSL-Win64/lib/VC/libcrypto64MD.lib;debug;C:/OpenSSL-Win64/lib/VC/libcrypto64MDd.lib (found version "1.1.0h")`.
@@ -83,7 +82,7 @@ Installing JsonCpp itself on Windows is still easiest accomplished with CMake, h
 ```
 mkdir cmake_build
 cd  cmake_build
-cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 12 2013 Win64" -TCTP_Nov2013
+cmake .. -DCMAKE_INSTALL_PREFIX=C:/local -G "Visual Studio 14 2015 Win64"
 ```
 
 Open the resulting `jsoncpp.sln` solution file in the current working directory with Visual Studio. As neither JsonCpp nor pkg-config provide any means to distinguish release from debug builds, you need to make your choice here, which type of build you want to support downstream with JXXON, JXXRS, etc. Building the solution in Debug configuration resulted in a couple of crash popups for `jsontestrunner_exe.exe` for me, while Release configuration passed fine. Nevertheless, either one can then be installed to `C:\local` by building the `INSTALL` project. 
