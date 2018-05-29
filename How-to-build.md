@@ -5,7 +5,7 @@ JXXON code is focussing on object mapping. Processing of JSON documents is deleg
  * **either** Poco >= 1.6.0
  * **or** JsonCpp >= 1.7.4
 
-See also [Build dependencies](Build-dependencies.md).
+See also [Build dependencies](Build-dependencies).
 
 ## Configure and build
 
