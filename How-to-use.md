@@ -22,14 +22,30 @@ All classes to be used with JXXON must
 
 JXXON provides container template classes, derived from most commonly used, [Polymorphic decorated](https://github.com/jxx-project/Polymorphic) C++ standard containers. While the base classes are doing the container work, JXXON subclasses are adding the ingredients for serializability from [How to use](#How-to-use).
 
-JXXON container          | Delegate class
--------------------------|--------------------------------------------------------
-`JXXON::Vector<T>`       | `std::vector<T>`
-`JXXON::List<T>`         | `std::list<T>`
-`JXXON::Map<T>`          | `std::map<std::string, T>`
-`JXXON::UnorderedMap<T>` | `std::unordered_map<std::string, T>`
+JXXON container                                             | Delegate class
+------------------------------------------------------------|--------------------------------------------------------
+`JXXON::Vector<T, Allocator>`                               | `std::vector<T, Alloc>`
+`JXXON::Deque<T, Allocator>`                                | `std::deque<T, Alloc>`
+`JXXON::List<T, Allocator>`                                 | `std::list<T, Alloc>`
+`JXXON::Map<T, Compare, Allocator>`                         | `std::map<std::string, T, Comp, Alloc>`
+`JXXON::UnorderedMap<T, Hash, Predicate, Allocator>`        | `std::unordered_map<std::string, T, Hash, Pred, Alloc>`
+`JXXON::Set<Key, Compare, Allocator>`                       | `std::set<Key, Comp, Alloc>`
+`JXXON::Multiset<Key, Compare, Allocator>`                  | `std::multiset<Key, Comp, Alloc>`
+`JXXON::UnorderedSet<Key, Hash, Predicate, Allocator>`      | `std::unordered_set<Key, Hash, Pred, Alloc>`
+`JXXON::UnorderedMultiset<Key, Hash, Predicate, Allocator>` | `std::unordered_multiset<Key, Hash, Pred, Alloc>`
 
-JXXON containers can be used as member types of objects, or directly as top level serializable data types. Type `T` can be any from [supported basic data types](#supported-basic-data-types), as well as serializable types like objects or other JXXON containers.
+JXXON containers can be used as member types of objects, or directly as top level serializable data types. Types `T` or `Key` can be any from [supported basic data types](#supported-basic-data-types), as well as serializable types like objects or other JXXON containers.
+
+#### Map types
+
+C++ maps are mapped to JSON objects. Therefore
+
+ 1. keys are limited to std::string type and
+ 2. there are no multimaps.
+
+#### Set types
+
+C++ sets are mapped to JSON arrays. Template arguments `Compare`, `Hash`, `Predicate` have default values most reasonable for use with nullable elements (see below). They forward to their standard counterparts for sets of non-nullable elements, or to pointer targets for nullable elements, respectively.
 
 ### JSON null values
 
