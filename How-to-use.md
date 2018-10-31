@@ -40,7 +40,7 @@ JXXON containers can be used as member types of objects, or directly as top leve
 
 C++ maps are mapped to JSON objects. Therefore
 
- 1. keys are limited to std::string type and
+ 1. keys are limited to `std::string` and cannot be nullable, and
  2. there are no multimaps.
 
 #### Set types
